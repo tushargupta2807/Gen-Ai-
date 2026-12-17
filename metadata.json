@@ -1,0 +1,6 @@
+{
+  "name": "Spice Garden",
+  "description": "Spice Garden — Authentic Indian multi-cuisine restaurant featuring tandoori starters, royal thalis, slow-simmered curries, and seamless online food ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

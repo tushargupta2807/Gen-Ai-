@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-maroon-950: #2b060c;
+  --color-maroon-900: #4a0e17;
+  --color-maroon-800: #661420;
+  --color-maroon-700: #7a1c24;
+  --color-saffron-500: #d97706;
+  --color-saffron-400: #e59a2a;
+  --color-gold-300: #f3c874;
+  --color-cream-50: #faf6f0;
+  --color-cream-100: #f3ece1;
+  --color-cream-200: #e6dac8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #faf6f0;
+    color: #1f1214;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Subtle spice-grain paper pattern for alternating sections */
+.bg-spice-pattern {
+  background-color: #faf6f0;
+  background-image:
+    radial-gradient(rgba(122, 28, 36, 0.035) 1px, transparent 1px),
+    radial-gradient(rgba(217, 119, 6, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.bg-maroon-pattern {
+  background-color: #3d0b13;
+  background-image:
+    radial-gradient(rgba(243, 200, 116, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Hero animations */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroZoom {
+  0% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes panFlip {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  30% {
+    transform: rotate(-12deg) translateY(-3px);
+  }
+  55% {
+    transform: rotate(8deg) translateY(-7px);
+  }
+  80% {
+    transform: rotate(-4deg) translateY(-1px);
+  }
+}
+
+@keyframes spiceToss {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0) scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.1);
+  }
+}
+
+@keyframes chefHatBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-4deg);
+  }
+}
+
+@keyframes drawCheck {
+  0% {
+    stroke-dashoffset: 60;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hero-zoom {
+  animation: heroZoom 14s ease-out infinite alternate;
+}
+
+.animate-pan-flip {
+  transform-origin: 28px 46px;
+  animation: panFlip 2.2s ease-in-out infinite;
+}
+
+.animate-spice-toss {
+  animation: spiceToss 2.2s ease-in-out infinite;
+}
+
+.animate-chef-hat {
+  animation: chefHatBob 1.4s ease-in-out infinite;
+}
+
+.animate-draw-check {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: drawCheck 0.55s 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-slide-up,
+  .animate-hero-zoom,
+  .animate-pan-flip,
+  .animate-spice-toss,
+  .animate-chef-hat,
+  .animate-draw-check,
+  .animate-scale-in {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
